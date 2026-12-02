@@ -1,59 +1,49 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Dokumentasi API: backend-test2 (Basket & Item)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Kumpulan request untuk menguji backend keranjang belanja: **basket (keranjang)** beserta **item (barang)** di dalamnya, termasuk proses checkout.
 
-## About Laravel
+## Informasi Umum
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Base URL:** `http://localhost:8000/api`
+    
+- **Header wajib:** `Accept: application/json`
+    
+- **Autentikasi:** Bearer Token (`Authorization: Bearer` ). Folder ini tidak memiliki request register/login, jadi token diambil dari folder lain yang berisi endpoint `/login`.
+    
+- **Format body:** JSON
+    
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1\. Basket
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Request | Method | Endpoint | Keterangan |
+| --- | --- | --- | --- |
+| basket-store | POST | `/baskets` | Membuat basket baru. Body: `{"title": "belanja"}` |
+| basket-index | GET | `/baskets` | Daftar basket |
+| basket-show{id} | GET | `/baskets/{id}` | Detail satu basket |
+| basket-update{id} | PUT | `/baskets/{id}` | Mengubah basket. Body: `{"title": "baca (update)"}` |
+| basket-checkout{id} | POST | `/baskets/{id}/checkout` | Checkout basket, tanpa body |
+| basket-delete{id} | DELETE | `/baskets/{id}` | Menghapus basket |
 
-## Learning Laravel
+## 2\. Item
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Request | Method | Endpoint | Keterangan |
+| --- | --- | --- | --- |
+| item-store | POST | `/baskets/{basketId}/items` | Menambah item ke basket. Body: `{"name": "sabun z", "price": 4000}` |
+| item-index | GET | `/baskets/{basketId}/items` | Daftar item dalam basket |
+| item-show{id} | GET | `/items/{id}` | Detail satu item |
+| item-update{id} | PUT | `/items/{id}` | Mengubah item (field `name`, `price`) |
+| item-delete{id} | DELETE | `/items/{id}` | Menghapus item |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Alur Penggunaan yang Disarankan
 
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Login (dari folder lain) dan simpan token.
+    
+2. `basket-store`, lalu `item-store` untuk mengisi basket.
+    
+3. `basket-index`, `basket-show{id}`, `item-index`, `item-show{id}` untuk melihat data.
+    
+4. `basket-update{id}`, `item-update{id}` untuk mengubah data.
+    
+5. `basket-checkout{id}` untuk checkout.
+    
+6. `item-delete{id}`, `basket-delete{id}` untuk menghapus data.
